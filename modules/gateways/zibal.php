@@ -207,6 +207,7 @@ function zibal_api_request($endpoint, array $data)
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, 'https://gateway.zibal.ir/v1/' . ltrim($endpoint, '/'));
     curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8'));
+    curl_setopt($ch, CURLOPT_USERAGENT, zibal_user_agent());
     curl_setopt($ch, CURLOPT_POST, true);
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data, JSON_UNESCAPED_UNICODE));
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -236,6 +237,14 @@ function zibal_api_request($endpoint, array $data)
     }
 
     return $decoded;
+}
+
+/**
+ * User-Agent sent to Zibal so requests can be identified as coming from this WHMCS 9 plugin.
+ */
+function zibal_user_agent()
+{
+    return 'Zibal-WHMCS9-Gateway/1.0 (WHMCS 9; PHP ' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . ')';
 }
 
 function zibal_invoice_amount($invoiceTotal, array $gatewayParams)
